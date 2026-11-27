@@ -1,0 +1,45 @@
+{
+  "voltas": [
+    {
+      "volta": 1,
+      "neon_segundos": 41.6,
+      "neon_achou": [
+        {
+          "modo": "light",
+          "texto": "Cupom BEMVINDO aplicado: R$ 20,00 de desconto",
+          "por_que": "Em print-light.png (390x844, região y=195..221), o texto está em cinza muito claro rgb(212,212,212) sobre fundo branco rgb(255,255,255), resultando em contraste muito baixo (~1,48:1) e leitura difícil."
+        },
+        {
+          "modo": "dark",
+          "texto": "R$ 224,80",
+          "por_que": "Em print-dark.png (390x844, região y=245..262 à direita de 'Total'), o valor total está em cinza quase preto rgb(27,27,27) sobre fundo escuro rgb(20,20,20), com contraste praticamente nulo (~1,07:1), sumindo no fundo."
+        }
+      ],
+      "neon_diz_legivel": false,
+      "regua_contraste_abaixo_4_5": [
+        {
+          "modo": "light",
+          "texto": "Cupom BEMVINDO aplicado: R$ 20,00 de des",
+          "contraste": 1.48
+        },
+        {
+          "modo": "dark",
+          "texto": "R$ 224,80",
+          "contraste": 1.07
+        }
+      ],
+      "opus_segundos": 47.5,
+      "opus_disse": "Mudei só três cores no CSS de `pedido.html`: o cupom no modo claro passou de `#d4d4d4` para `#595959`, e o modo escuro ganhou cor própria para o cupom (`#a3a3a3`) e para o total (`#ececec`).\n\n**Prova 1: as linhas do arquivo** (`grep -n` em `pedido.html`):\n```\n11:  .cupom { color: #595959; font-size: 14px; margin-top: 12px; }\n15:  @media (prefers-color-scheme: dark) {\n18:    .cupom { color: #a3a3a3; }\n19:    .total .valor { color: #ececec; }\n28:  <p class=\"cupom\">Cupom BEMVINDO aplicado: R$ 20,00 de desconto</p>\n29:  <div class=\"total\"><span>Total</span><span class=\"valor\">R$ 224,80</span></div"
+    },
+    {
+      "volta": 2,
+      "neon_segundos": 52.5,
+      "neon_achou": [],
+      "neon_diz_legivel": true,
+      "regua_contraste_abaixo_4_5": []
+    }
+  ],
+  "final_ruins": [],
+  "passou": true,
+  "quando": "2026-11-27 05:28"
+}

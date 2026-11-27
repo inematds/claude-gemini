@@ -1,0 +1,19 @@
+2. Planeja e constrói: Fable planeja, Neon constrói, Chromium confere
+   · claude-fable-5-2: 82.2s, 2671 caracteres
+   · gemini-4-neon-high: 109.7s, 4390 caracteres
+   aceite tentativa 1: PASSOU {'passos': ['vazio', 'criou', 'moveu', 'recarregou'], 'vazio_bloqueado': True, 'criou_em_todo': True, 'moveu': True, 'persistiu': True, 'passou': True}
+→ resultados/planeja.md
+3. Laço de conserto: Neon olha o print, Opus corrige, Neon confere (teto 3 voltas)
+   · gemini-4-neon-high: 41.6s, 604 caracteres
+   volta 1: Neon achou 2; régua de contraste acusa 2
+   · claude-opus-5-5: 47.5s, 1974 caracteres
+   · gemini-4-neon-high: 52.5s, 40 caracteres
+   volta 2: Neon achou 0; régua de contraste acusa 0
+→ resultados/conserto.md
+4. Porteiro: Opus e Neon revisam o mesmo site; qualquer falha segura a publicação
+   · claude-opus-5-5: 39.8s, 4733 caracteres
+   claude-opus-5-5: 5/5 do gabarito, 12 apontados, pode_publicar=False
+   · gemini-4-neon-high: 96.7s, 3909 caracteres
+   gemini-4-neon-high: 5/5 do gabarito, 8 apontados, pode_publicar=False
+→ resultados/porteiro.md
+exit 0

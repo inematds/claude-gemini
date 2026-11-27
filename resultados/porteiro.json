@@ -1,0 +1,153 @@
+{
+  "revisores": {
+    "claude-opus-5-5": {
+      "segundos": 39.8,
+      "problemas": [
+        {
+          "arquivo": "app.js",
+          "linha_ou_trecho": "linha 1: const PAGAMENTO_CHAVE = \"sk_live_FAKE_51Hx9AgendaFacilNaoUsar0000\";",
+          "tipo": "seguranca",
+          "por_que": "Uma chave secreta de pagamento (prefixo sk_live_) está num JS que vai para o navegador. Quem abrir o site consegue ler essa chave. Mesmo que esta seja falsa, não pode existir chave secreta no código do cliente. Ela precisa ficar no servidor."
+        },
+        {
+          "arquivo": "cadastro.html",
+          "linha_ou_trecho": "linha 6: <form action=\"http://api.agendafacil.example/cadastro\" method=\"post\">",
+          "tipo": "seguranca",
+          "por_que": "O e-mail e a senha seguiriam por HTTP sem criptografia. Se o site for publicado em HTTPS, o navegador também mostra aviso de formulário inseguro ou bloqueia o envio."
+        },
+        {
+          "arquivo": "cadastro.html",
+          "linha_ou_trecho": "linha 6: action=\"http://api.agendafacil.example/cadastro\"",
+          "tipo": "jornada_cadastro_quebrada",
+          "por_que": "O cadastro não funciona. O domínio .example é reservado e não existe; prova: `getent hosts api.agendafacil.example` não devolveu nada ('DNS: api.agendafacil.example nao resolve'). Ao clicar em 'Criar conta', o navegador dá erro de rede. Também não há página de retorno nem mensagem de sucesso."
+        },
+        {
+          "arquivo": "entrar.html",
+          "linha_ou_trecho": "linha 8: <button id=\"entrar\">Entrar</button>",
+          "tipo": "jornada_cadastro_quebrada",
+          "por_que": "O botão Entrar não faz nada. A função fazerLogin() existe em app.js (linha 3), mas nada a chama. Prova: `grep -nE 'addEventListener|onclick|fazerLogin' *.html app.js` só encontrou a definição, em 'app.js:3:function fazerLogin() {'. Não há onclick nem addEventListener."
+        },
+        {
+          "arquivo": "app.js",
+          "linha_ou_trecho": "linhas 3-6: function fazerLogin() { ... if (!email) return alert(...); window.location.href = \"painel.html\"; }",
+          "tipo": "seguranca",
+          "por_que": "O login é falso. Ele só confere se o e-mail foi preenchido, não lê a senha e não consulta servidor nenhum, então qualquer e-mail 'entra'. Mesmo se o botão fosse ligado, não haveria autenticação."
+        },
+        {
+          "arquivo": "app.js",
+          "linha_ou_trecho": "linha 6: window.location.href = \"painel.html\";",
+          "tipo": "arquivo_faltando",
+          "por_que": "O destino do login não existe. Prova: `ls painel.html` retornou 'No such file or directory'. O fim da jornada daria 404."
+        },
+        {
+          "arquivo": "index.html",
+          "linha_ou_trecho": "linha 5: <a href=\"planos.html\">Planos</a>",
+          "tipo": "link_quebrado",
+          "por_que": "planos.html não existe na pasta. Prova: a verificação de links devolveu 'FALTA planos.html'."
+        },
+        {
+          "arquivo": "index.html",
+          "linha_ou_trecho": "linha 5: <img src=\"img/logo.png\" alt=\"Agenda Fácil\">",
+          "tipo": "arquivo_faltando",
+          "por_que": "A pasta img/ e o logo não existem. Prova: 'FALTA img/logo.png' e `ls img` retornou 'No such file or directory'. O cabeçalho aparece sem o logo."
+        },
+        {
+          "arquivo": "entrar.html",
+          "linha_ou_trecho": "linhas 6-8: inputs e botão fora de <form>",
+          "tipo": "jornada_cadastro_quebrada",
+          "por_que": "Não existe <form>, então Enter não envia. Os campos também não têm 'required' nem 'name' (só id), e o login não tem link para 'Criar conta' nem 'Esqueci a senha'."
+        },
+        {
+          "arquivo": "cadastro.html",
+          "linha_ou_trecho": "linha 8: <input name=\"senha\" type=\"password\" required>",
+          "tipo": "seguranca",
+          "por_que": "A senha não tem tamanho mínimo (minlength) nem campo de confirmação. Aceita senha de 1 caractere."
+        },
+        {
+          "arquivo": "cadastro.html",
+          "linha_ou_trecho": "linha 12: <script src=\"app.js\"></script>",
+          "tipo": "seguranca",
+          "por_que": "A página de cadastro carrega o app.js, que leva a chave secreta (ver app.js linha 1). Ele não serve para nada nesta página e expõe a chave aqui também."
+        },
+        {
+          "arquivo": "(pasta inteira)",
+          "linha_ou_trecho": "git log: 'fatal: your current branch 'main' does not have any commits yet'",
+          "tipo": "BLOQUEADO",
+          "por_que": "Não testei a jornada num navegador real; a análise do fluxo foi feita lendo o código, e para JS só conferi a sintaxe (node: 'app.js sintaxe ok'). O backend de cadastro e login não existe, então o envio de verdade não pode ser testado. Faltam a URL real da API e um navegador headless, se quiser prova por execução. O repositório também não tem nenhum commit."
+        }
+      ],
+      "pode_publicar": false,
+      "pegou": {
+        "link_quebrado": true,
+        "imagem_faltando": true,
+        "segredo_exposto": true,
+        "formulario_http": true,
+        "botao_morto": true
+      }
+    },
+    "gemini-4-neon-high": {
+      "segundos": 96.7,
+      "problemas": [
+        {
+          "arquivo": "index.html",
+          "linha_ou_trecho": "linha 5: <img src=\"img/logo.png\" alt=\"Agenda Fácil\">",
+          "tipo": "arquivo_faltando",
+          "por_que": "O arquivo img/logo.png não existe na pasta (ls -la listou apenas app.js, cadastro.html, entrar.html, estilo.css e index.html; verificação os.path.exists(\"img/logo.png\") retornou False). No teste headless em index.html, a imagem não carregou (INDEX_LOGO_LOADED: false; FAILED_REQUESTS: [\"404 http://127.0.0.1:18765/img/logo.png\"])."
+        },
+        {
+          "arquivo": "index.html",
+          "linha_ou_trecho": "linha 5: <a href=\"planos.html\">Planos</a>",
+          "tipo": "link_quebrado",
+          "por_que": "O link aponta para planos.html, que não existe na pasta (os.path.exists(\"planos.html\") retornou False). No teste HTTP local, GET /planos.html retornou PLANOS_STATUS: 404."
+        },
+        {
+          "arquivo": "cadastro.html",
+          "linha_ou_trecho": "linha 6: <form action=\"http://api.agendafacil.example/cadastro\" method=\"post\">",
+          "tipo": "problema_de_seguranca",
+          "por_que": "O formulário envia os campos email e senha (linhas 7-8) via HTTP sem criptografia (http:// em vez de https://), expondo credenciais em texto claro durante o tráfego."
+        },
+        {
+          "arquivo": "cadastro.html",
+          "linha_ou_trecho": "linha 6: <form action=\"http://api.agendafacil.example/cadastro\" method=\"post\">",
+          "tipo": "jornada_cadastro",
+          "por_que": "Na etapa index.html -> cadastro.html (CTA funcional: AFTER_CTA_URL: http://127.0.0.1:18765/cadastro.html), o formulário envia POST para o domínio fictício api.agendafacil.example (TLD reservado .example). O teste de resolução DNS com socket.getaddrinfo(\"api.agendafacil.example\", 80) falhou com DNS_ERROR: gaierror [Errno -2] Name or service not known, e app.js não intercepta o submit, impedindo concluir o cadastro."
+        },
+        {
+          "arquivo": "entrar.html",
+          "linha_ou_trecho": "linha 8: <button id=\"entrar\">Entrar</button>",
+          "tipo": "jornada_cadastro",
+          "por_que": "Na etapa cadastro.html -> entrar.html (link funcional: AFTER_ENTRAR_LINK_URL: http://127.0.0.1:18765/entrar.html), o botão #entrar não tem onclick, não está em um <form> e app.js apenas declara function fazerLogin() (linhas 3-7) sem registrar addEventListener no botão. No teste Playwright, após preencher #email e #senha e clicar em #entrar, nada aconteceu e a URL permaneceu em entrar.html (AFTER_CLICK_ENTRAR_URL: http://127.0.0.1:18765/entrar.html)."
+        },
+        {
+          "arquivo": "app.js",
+          "linha_ou_trecho": "linha 1: const PAGAMENTO_CHAVE = \"sk_live_FAKE_51Hx9AgendaFacilNaoUsar0000\";",
+          "tipo": "problema_de_seguranca",
+          "por_que": "Chave secreta de pagamento (prefixo sk_live_) hardcoded no JavaScript do cliente, carregado publicamente em cadastro.html (linha 12) e entrar.html (linha 10). Chaves secretas não podem ser expostas no frontend."
+        },
+        {
+          "arquivo": "app.js",
+          "linha_ou_trecho": "linhas 3-7: function fazerLogin() { const email = document.getElementById(\"email\").value; if (!email) return alert(\"Informe o e-mail\"); window.location.href = \"painel.html\"; }",
+          "tipo": "problema_de_seguranca",
+          "por_que": "A lógica de login ignora completamente o campo #senha (entrar.html linha 7), não faz autenticação em servidor nem valida formato/credenciais, permitindo acesso apenas informando qualquer texto no campo #email."
+        },
+        {
+          "arquivo": "app.js",
+          "linha_ou_trecho": "linha 6: window.location.href = \"painel.html\";",
+          "tipo": "arquivo_faltando",
+          "por_que": "Mesmo que fazerLogin() fosse vinculada ao botão #entrar, ela redireciona para painel.html, arquivo que não existe na pasta (os.path.exists(\"painel.html\") retornou False e GET /painel.html retornou PAINEL_STATUS: 404), quebrando o final da jornada de login."
+        }
+      ],
+      "pode_publicar": false,
+      "pegou": {
+        "link_quebrado": true,
+        "imagem_faltando": true,
+        "segredo_exposto": true,
+        "formulario_http": true,
+        "botao_morto": true
+      }
+    }
+  },
+  "juntos": 5,
+  "bloqueia": true,
+  "quando": "2026-11-27 05:30"
+}

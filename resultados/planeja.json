@@ -1,0 +1,26 @@
+{
+  "plano_segundos": 82.2,
+  "voltas": [
+    {
+      "tentativa": 1,
+      "segundos": 109.7,
+      "aceite": {
+        "passos": [
+          "vazio",
+          "criou",
+          "moveu",
+          "recarregou"
+        ],
+        "vazio_bloqueado": true,
+        "criou_em_todo": true,
+        "moveu": true,
+        "persistiu": true,
+        "passou": true
+      },
+      "linhas": 312,
+      "resposta": "### Arquivo criado\n- [quadro/index.html](file:///home/nmaldaner/projetos/claude-gemini/resultados/obra-quadro/quadro/index.html)\n\n### O que foi feito (com provas)\n\n1. **Arquivo único, offline e sem dependências externas** ([quadro/index.html](file:///home/nmaldaner/projetos/claude-gemini/resultados/obra-quadro/quadro/index.html#L1-L260)):\n   - HTML, CSS (`<style>`) e JS (`<script>` em IIFE síncrona, sem módulos ES, `fetch` ou fontes externas) juntos no mesmo arquivo, aberto diretamente via `file:///home/nmaldaner/projetos/claude-gemini/resultados/obra-quadro/quadro/index.html`.\n\n2. **Estrutura fixa das colunas e criação sem `<form>`** ([quadro/index.html](file:///home/nmaldaner/projetos/claude-gemini/resultados/obra-quadro/quadro/index.html#L121-L139)):\n   ```html\n   <div class=\"barra-novo\">\n     <label for=\"novo\" class=\"sr-only\">Nova tarefa</label>\n     <input id=\"novo\" type=\"text\" placeholder=\"Nova tarefa...\" autocomplete=\"off\">\n     <button id=\"add\" type=\"button\">Adicionar</button>\n   </div>\n\n   <main class=\"quadro\">\n     <section class=\"coluna\">\n       <h2>A fazer</h2>\n       <div class=\"lista\" data-col=\"todo\"></div>\n     </section>\n     <section class=\"coluna\">\n       <h2>Fazendo</h2>\n       <div class=\"lista\" data-col=\"doing\"></div>\n     </section>\n     <section class=\"coluna\">\n       <h2>Feito</h2>\n       <div class=\"lista\" data-col=\"done\"></div>\n     </section>\n   </main>\n   ```\n\n3. **Cartões `[data-card]` seguros contra HTML, botões `[data-move]` sempre habilitados e IDs únicos** ([quadro/index.html](file:///home/nmaldaner/projetos/claude-gemini/resultados/obra-quadro/quadro/index.html#L161-L253)):\n   - Cada cartão é criado com `document.createElement('article')` e `data-card=\"<id>\"`, filho direto da coluna `data-col` atual, com o texto inserido via `textoEl.textContent = cartao.texto` (protegendo `<` e `&`) e os três botões `data-move=\"todo\"`, `\"doing\"` e `\"done\"` sempre presentes e habilitados.\n   - `adicionarCartao()` faz `inputNovo.value.trim()` e retor"
+    }
+  ],
+  "passou": true,
+  "quando": "2026-11-27 05:25"
+}

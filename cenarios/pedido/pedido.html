@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fechar pedido</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 20px; background: #ffffff; color: #1b1b1b; }
+  h1 { font-size: 22px; margin: 0 0 16px; }
+  .item { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #e5e5e5; }
+  .cupom { color: #d4d4d4; font-size: 14px; margin-top: 12px; }
+  .total { display: flex; justify-content: space-between; font-size: 20px; font-weight: 700; margin-top: 16px; }
+  .total .valor { color: #1b1b1b; }
+  button { width: 100%; margin-top: 20px; padding: 14px; font-size: 17px; border: 0; border-radius: 10px; background: #FACC15; color: #0c0c10; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #141414; color: #ececec; }
+    .item { border-color: #2a2a2a; }
+  }
+</style>
+</head>
+<body>
+  <h1>Seu pedido</h1>
+  <div class="item"><span>Fone sem fio</span><span>R$ 189,90</span></div>
+  <div class="item"><span>Capa para celular</span><span>R$ 39,90</span></div>
+  <div class="item"><span>Frete</span><span>R$ 15,00</span></div>
+  <p class="cupom">Cupom BEMVINDO aplicado: R$ 20,00 de desconto</p>
+  <div class="total"><span>Total</span><span class="valor">R$ 224,80</span></div>
+  <button>Pagar agora</button>
+</body>
+</html>

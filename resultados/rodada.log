@@ -1,0 +1,29 @@
+1. Opiniões independentes: Opus × Neon, mesma pergunta, sessões separadas
+   · claude-opus-5-5: 18.6s, 1044 caracteres
+   · gemini-4-neon-high: 19.9s, 583 caracteres
+   · claude-opus-5-5: 13.1s, 713 caracteres
+   · gemini-4-neon-high: 20.5s, 519 caracteres
+   · claude-opus-5-5: 13.3s, 835 caracteres
+   · gemini-4-neon-high: 20.3s, 643 caracteres
+   · claude-opus-5-5: 12.8s, 870 caracteres
+   · gemini-4-neon-high: 18.0s, 679 caracteres
+→ resultados/opinioes.md
+2. Planeja e constrói: Fable planeja, Neon constrói, Chromium confere
+   · claude-fable-5-2: 85.9s, 2994 caracteres
+   · gemini-4-neon-high: 12.5s, 0 caracteres
+   aceite tentativa 1: falhou {'passou': False, 'erro': 'arquivo não criado'}
+   · gemini-4-neon-high: 13.0s, 0 caracteres
+   aceite tentativa 2: falhou {'passou': False, 'erro': 'arquivo não criado'}
+→ resultados/planeja.md
+3. Laço de conserto: Neon olha o print, Opus corrige, Neon confere (teto 3 voltas)
+Traceback (most recent call last):
+  File "/home/nmaldaner/projetos/claude-gemini/cg.py", line 369, in <module>
+    f()
+  File "/home/nmaldaner/projetos/claude-gemini/cg.py", line 289, in conserto
+    ruins = _prints_e_contraste(obra)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nmaldaner/projetos/claude-gemini/cg.py", line 277, in _prints_e_contraste
+    d = json.loads(r.stdout.strip().splitlines()[-1])
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^
+IndexError: list index out of range
+exit 1

@@ -1,0 +1,4 @@
+[capa] claude-gemini | layout=split | cat=Agentes | "Claude e Gemini juntos"
+[capa] arte: codex/image_gen
+[capa] gravada -> /home/nmaldaner/projetos/claude-gemini/capa/capa.png
+[capa] imagem crua (hero) -> /home/nmaldaner/projetos/claude-gemini/guia/assets/hero.png
