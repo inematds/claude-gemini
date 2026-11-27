@@ -1,2 +1,3 @@
 __pycache__/
-resultados/obra-*/node_modules/
+guia/assets/_captura-*.png
+guia/assets/*.codex.log

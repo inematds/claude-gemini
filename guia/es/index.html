@@ -1,0 +1,879 @@
+<!doctype html>
+<!--
+  Guia (PT) do kit "Claude e Gemini juntos" (claude-gemini). Padrão de guia v2 (27/11/2026). Versões: en/ e es/ (a fazer).
+  Números: seção #prova = resultados/*.md do repo, medidos em 27/11/2026 pela assinatura.
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude + Gemini — Claude y Gemini juntos: Fable planifica, Neon construye, los dos revisan</title>
+<meta name="description" content="Kit gratis de INEMA. No necesitas dejar Claude para usar Gemini: 8 formas de usar los dos juntos, 4 probadas de verdad con la suscripción, sin clave de API.">
+<meta property="og:title" content="Claude + Gemini — Claude y Gemini juntos">
+<meta property="og:description" content="Fable planifica. Neon construye. Los dos revisan. Kit gratis en inema.club, directo en internet.">
+<meta property="og:image" content="https://inematds.github.io/claude-gemini/guia/assets/banner-es.jpg">
+<link rel="canonical" href="https://inematds.github.io/claude-gemini/guia/">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/claude-gemini/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/claude-gemini/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/claude-gemini/guia/es/">
+<link rel="alternate" hreflang="x-default" href="https://inematds.github.io/claude-gemini/guia/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206;      /* amarelo como preenchimento + letra sobre ele */
+    --amb-t:#FACC15;                      /* amarelo como letra: só no escuro */
+    --link:#FACC15; --foco:#FACC15;
+    --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo: só a marca e o idioma */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO: o teste dos 5 segundos acontece aqui */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center;padding-top:40px;padding-bottom:56px}
+  .hero h1{letter-spacing:-.03em}
+  .nome{display:inline-block;font:800 .9375rem/1.2 Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px}
+  body.light .nome{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .25em}
+  .manchete{display:block;font-size:clamp(2.3rem,5.2vw,3.6rem);font-weight:800;line-height:1.04}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.09rem,1.5vw,1.22rem);line-height:1.55;margin-top:18px;max-width:33em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem;color:var(--txt)}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em;color:var(--txt)}
+
+  /* caixa de imagem que ainda não existe */
+  .ph{margin:0;border:1.5px dashed var(--dash);border-radius:16px;background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(127,127,150,.07) 14px 28px),var(--bg2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:18px;color:var(--mut)}
+  .ph svg{width:26px;height:26px}
+  .ph b{font:600 .8125rem/1.35 Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--txt)}
+  .ph span{font-size:.9rem;line-height:1.4;max-width:26em}
+  .antesdepois{padding:0;aspect-ratio:4/3;position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:0;overflow:hidden}
+  .antesdepois .lado{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:16px;text-align:left}
+  .antesdepois .lado + .lado{border-left:1.5px dashed var(--dash);background:rgba(250,204,21,.06)}
+  .antesdepois .rot{font:800 .8125rem Sora,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--txt)}
+  .antesdepois .lado span{font-size:.9rem;max-width:none}
+  .antesdepois .selo{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:max-content;max-width:86%;display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--dash);border-radius:12px;padding:12px 16px}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:38em}
+
+  /* passos: todos com a mesma forma */
+  .passos{margin-top:34px;display:grid;gap:16px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+  .passo > *{min-width:0}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.vigia{background:var(--fill);border-color:var(--fill);color:var(--tinta)}   /* o programa do kit */
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}            /* a IA: outra peça, outra cor */
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+  .ph-passo{aspect-ratio:4/3}
+  .dica{grid-column:1/-1;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px}
+  .dica b{font-family:Sora,sans-serif;font-weight:600}
+
+  /* vídeos: dois curtos, em pé */
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,230px));gap:16px;margin-top:26px}
+  .ph-short{aspect-ratio:9/16;padding:14px}
+
+  /* precisa / não faz */
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .depois{margin-top:18px;color:var(--mut);font-size:.97rem;display:grid;gap:6px}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  /* fecho */
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;gap:34px;padding-top:34px;padding-bottom:48px}
+    .antesdepois{aspect-ratio:16/10}
+    .passo{grid-template-columns:1fr;gap:18px}
+    .ph-passo{aspect-ratio:16/9}
+    .duas{grid-template-columns:1fr}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .nome{margin-bottom:12px;font-size:.875rem}
+    .antesdepois{aspect-ratio:4/3} .antesdepois .selo{top:30%}
+    .lead{margin-top:16px}
+    .cta{margin-top:20px} .cta .btn{flex:1 1 auto}
+    .fatos{margin-top:20px}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .tag{margin-top:0}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .ph-short{padding:10px}
+    .pedido-barra .btn{width:100%}
+  }
+  /* ===== v2 completo: o que voltou ===== */
+  :root{--azul:#3B9EFF}
+  body.light{--azul:#0b63c4}
+  .topo .wrap{flex-wrap:wrap}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut);font-weight:600}
+  .menu a:hover{color:var(--txt)}
+  /* nome forte grande em azul (regra V11 do banner) + o nome do kit */
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .vigia{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(1.1rem,2vw,1.35rem)/1.1 Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{font-size:clamp(2.1rem,4.6vw,3.2rem)}
+  .banner{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .banner img,.largo img,.pub img{display:block;width:100%;height:auto}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+  /* passos sem imagem: uma coluna */
+  .passos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .passo{grid-template-columns:1fr;display:block}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  /* três jeitos */
+  .jeitos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+  .jeito{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px}
+  .jeito:first-child{border-color:var(--fill)}
+  .jeito .num{font:600 .75rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jeito h3{font-size:1.35rem;font-weight:800}
+  .jeito .bom{font-weight:600}
+  .jeito p{font-size:.97rem}
+  .jeito .origem{margin-top:auto;color:var(--mut);font-size:.88rem}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash);color:var(--txt)}
+  .tabela-wrap{overflow-x:auto;margin-top:22px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;color:var(--mut);white-space:nowrap}
+  /* silêncio / bilhete */
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .mut{color:var(--mut);font-size:.97rem}
+  .partes{margin:12px 0 0;padding-left:1.3em;display:grid;gap:8px}
+  .bloco .lista{margin:8px 0 12px}
+  /* vídeos */
+  .videos{grid-template-columns:repeat(2,minmax(0,260px))}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+  /* prova */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.2rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+  #prova .sub{margin-top:20px;max-width:52em;font-size:.93rem}
+  @media (max-width:900px){
+    .publicos,.jeitos{grid-template-columns:1fr}
+    .passos{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+  }
+  @media (max-width:480px){
+    .numeros{grid-template-columns:1fr}
+    .videos{grid-template-columns:1fr 1fr}
+  }
+  .largo.m{max-width:760px}
+  /* topo: a imagem da direita ocupa a altura do texto, sem flutuar */
+  .hero .wrap{align-items:stretch}
+  .hero-img{display:flex}
+  .hero-img img{width:100%;height:100%;object-fit:cover}
+  .largo.topo-sec{margin:0 0 40px}
+  @media (max-width:900px){ .hero-img img{height:auto;aspect-ratio:3/2} }
+  .diag{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:14px 10px 6px;position:relative}
+  .diag svg{width:100%;height:auto;display:block}
+  .diag .ctl{display:flex;justify-content:space-between;align-items:center;padding:4px 8px 8px;font:600 .78rem Sora;color:var(--mut)}
+  .diag .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora;cursor:pointer}
+  .diag .ctl button:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+  .nd rect{fill:var(--nd);stroke:var(--line);stroke-width:1.5;transition:fill .35s,stroke .35s}
+  .nd.on rect{fill:var(--ndon);stroke:var(--amb)}
+  .nd.wait rect{stroke:var(--amb);stroke-dasharray:6 5}
+  .nd .t{font:700 15px Sora,sans-serif;fill:var(--txt)}
+  .nd .s{font:400 12.5px Inter,sans-serif;fill:var(--mut)}
+  .lnk{stroke:var(--mut);stroke-width:2;opacity:.45;stroke-dasharray:3 5}
+  .lb{font:600 11.5px Sora,sans-serif;fill:var(--mut)}
+  .ping{font:700 12px Sora,sans-serif;fill:var(--amb)}
+  body.light .ping{fill:#854d0e}
+  .tok{fill:var(--amb)} body.light .tok{fill:#EAB308}
+  .ring{fill:none;stroke:var(--amb);stroke-width:2;opacity:0}
+  .falha{font:600 11.5px Sora,sans-serif;fill:var(--bad)}  /* v2.2: duas imagens à direita no topo (banner ao lado do título, hero ao lado do botão) */
+  :root{--amb:#FACC15;--bad:#F0918A;--nd:#1b1b24;--ndon:#2a2410}
+  body.light{--amb:#a16207;--bad:#A83426;--nd:#ffffff;--ndon:#FEF9C3}
+  .hero .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:center}
+  .h-top{grid-area:top}.h-bot{grid-area:bot}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+  .h-bot .lead{margin-top:0}
+  /* fluxo ao lado dos passos */
+  .fluxo{display:grid;grid-template-columns:340px minmax(0,1fr);gap:24px;margin-top:30px;align-items:start}
+  .fluxo-diag{position:sticky;top:16px}
+  .fluxo .passos{margin-top:0;grid-template-columns:1fr}
+  .legenda{color:var(--mut);font-size:.85rem;margin-top:8px;text-align:center}
+  .jeito .diag{margin-bottom:6px}
+  .ver-fluxo{font:600 .85rem Sora,sans-serif;text-decoration:none}
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1"}
+    .fluxo{grid-template-columns:1fr}
+    .fluxo-diag{position:static;max-width:380px;margin:0 auto;width:100%}
+  }
+  /* v2.3 */
+  .hero .wrap{align-items:start}
+  .h-top .lead{margin-top:18px}
+  .h-bot{align-self:start}
+  .hero .f1{align-self:start}
+  .hero .f2{align-self:center}
+  .fluxo-baixo{max-width:420px;margin:26px auto 0}
+  .passos{grid-template-columns:1fr !important;max-width:860px}
+  .kicker{font:800 .8rem Sora,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--amb-t);margin-bottom:10px}
+  .kicker-s{font:700 .78rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:10px;text-align:center}
+  .diags3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .questao .sub{margin-top:12px}
+  @media (max-width:900px){
+    .diags3{grid-template-columns:1fr;max-width:420px;margin:0 auto}
+  }
+  /* v2.4: respiro */
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+  .largo.topo-sec{margin:0}
+  #jeitos .jeitos{gap:24px;margin-top:32px}
+  #jeitos .tabela-wrap{margin-top:48px}
+  #jeitos .kicker-s{margin-top:56px !important;margin-bottom:16px}
+  #jeitos .diags3{gap:24px}
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+  /* v2.5 */
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:340px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .origem{color:var(--mut);font-size:.9rem}
+  .jl-txt .analogia{margin-top:4px}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+  @media (max-width:900px){.jeito-l{grid-template-columns:1fr}.jl-diag{max-width:380px;width:100%;margin:0 auto}}
+  /* ===== claude-gemini: o que este guia acrescenta ===== */
+  .marcao .vigia{white-space:nowrap}
+  .jl-txt .medido{margin-top:2px}
+  .print-um{margin:4px 0 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg2)}
+  .print-um img{display:block;width:100%;height:auto}
+  .print-um figcaption,.antdep figcaption{font-size:.85rem;color:var(--mut);padding:8px 12px}
+  .antdep{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:4px}
+  .antdep figure{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg2)}
+  .antdep img{display:block;width:100%;height:auto}
+  .antdep figcaption{padding:6px 8px;font-size:.8rem;line-height:1.3}
+  .antdep .ruim figcaption b{color:var(--bad)}
+  .nt-tit{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:56px}
+  .nt-tit h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .selo-nt{font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .7em;border-radius:6px;border:1px dashed var(--dash);color:var(--mut)}
+  .jeitos-nt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+  .jnt{background:var(--card);border:1px dashed var(--dash);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px;min-width:0}
+  .jnt .num{font:600 .75rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jnt h4{margin:0;font:800 1.15rem/1.2 Sora,sans-serif}
+  .jnt p{font-size:.97rem}
+  .jnt blockquote{margin:0;padding:10px 14px;border-left:3px solid var(--dash);background:var(--bg2);border-radius:0 8px 8px 0;font-size:.93rem;color:var(--txt)}
+  .jnt blockquote b{display:block;font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}
+  .de-onde{margin-top:40px;max-width:760px;border:1px solid var(--line);border-radius:12px;padding:14px 18px;color:var(--mut);font-size:.93rem}
+  .de-onde b{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+  .questao .duas{margin-top:20px}
+  .video-ph{aspect-ratio:16/9;max-width:760px;margin-top:26px}
+  .tabela td.nt{color:var(--mut)}
+  @media (max-width:1180px) and (min-width:901px){ .menu{display:none} }
+  @media (max-width:900px){ .jeitos-nt{grid-template-columns:1fr} .antdep{grid-template-columns:repeat(2,minmax(0,1fr))} }
+</style>
+</head>
+<body>
+
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Secciones">
+    <a href="#jeitos">8 formas</a><a href="#importantes">Dudas</a><a href="#comecar">En la práctica</a><a href="#video">Videos</a><a href="#prova">Medido</a>
+  </nav>
+  <span class="lang" aria-label="Idioma">
+    <a href="../" hreflang="pt-BR">PT</a>
+    <a href="../en/" hreflang="en">EN</a>
+    <a class="on" href="./" hreflang="es" aria-current="true">ES</a>
+  </span>
+</div></div>
+
+<!-- ========== TOPO ========== -->
+<header class="hero" id="top"><div class="wrap">
+  <div class="h-top">
+    <h1>
+      <span class="marcao"><span class="vigia">Claude + Gemini</span> <span class="esp">Claude y Gemini juntos</span></span><span class="vh">: </span>
+      <span class="manchete"><span class="l">Fable planifica.</span> <span class="l">Neon construye.</span> <span class="l"><em>Los dos revisan.</em></span></span>
+    </h1>
+    <p class="lead">No necesitas dejar Claude para usar Gemini. Usa los dos: Fable, el modelo más grande de Claude hoy (nov/2026), planifica; Neon (Gemini 4 Neon, el nuevo modelo de Google) construye; y cada uno revisa el trabajo del otro. En nuestra prueba, un sitio con 5 defectos escondidos: los dos encontraron los 5, uno leyendo el código y el otro usando el sitio como cliente.</p>
+  </div>
+  <figure class="f2"><img src="../assets/banner-es.jpg" alt="Claude y Gemini juntos: Fable planifica, Neon construye, los dos revisan" width="1400" height="788"></figure>
+  <div class="h-bot">
+    <div class="cta">
+      <a class="btn" href="#comecar">Copiar el pedido y empezar
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+      <a class="btn ghost" href="#prova">Ver lo que se midió</a>
+    </div>
+    <ul class="fatos">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Kit gratis y abierto. Sin saber programar: pegas un pedido.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Usa las suscripciones que ya tienes, sin clave de API (nada se cobra por uso).</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Las 4 pruebas pasaron, medidas el 27/11/2026.</span></li>
+    </ul>
+  </div>
+  <figure class="f1"><img src="../assets/hero.jpg" alt="Robot trabajando en una mesa con una red de puntos de luz, junto a paneles de circuitos" width="1100" height="734"></figure>
+</div></header>
+
+<main>
+
+<!-- ========== EM UMA FRASE ========== -->
+<section id="resumo"><div class="wrap"><div class="col">
+  <p class="kicker">En una frase</p>
+  <p class="frase"><strong>Quieres lo mejor de cada IA sin tener que elegir una sola.</strong> Este kit gratuito muestra 8 formas de poner a Claude y a Gemini a trabajar juntos y probó 4 de ellas de verdad:</p>
+  <ul class="tres-j">
+    <li><b>opiniones independientes</b>: los dos responden la misma pregunta sin ver al otro;</li>
+    <li><b>planifica y construye</b>: uno hace el plan, el otro hace la obra;</li>
+    <li><b>ciclo de arreglo</b>: uno encuentra el error, el otro lo corrige, el primero revisa;</li>
+    <li><b>portero</b>: nada se publica sin la aprobación de los dos.</li>
+  </ul>
+  <p class="mut">Cada IA trabaja en su propio programa, con tu suscripción. Quien decide eres tú.</p>
+</div></div></section>
+
+<!-- ========== PARA QUEM ========== -->
+<section id="quem"><div class="wrap">
+  <p class="kicker">Para quién</p>
+  <h2>Es para ti si…</h2>
+  <div class="publicos">
+    <article class="pub"><img src="../assets/quem-gestor.jpg" alt="Gerente compara dos informes lado a lado en una mesa" loading="lazy" width="760" height="506">
+      <h3>Necesitas decidir</h3>
+      <p>Qué función hacer primero, qué propuesta aceptar. Dos IA responden sin ponerse de acuerdo y muestran la frase que las convenció.</p>
+      <p class="usa">Usa: <b>opiniones independientes</b></p></article>
+    <article class="pub"><img src="../assets/quem-criador.jpg" alt="Persona construyendo una aplicación, con un tablero de tareas en la pantalla" loading="lazy" width="760" height="506">
+      <h3>Quieres construir algo</h3>
+      <p>Un tablero de tareas, una página, una herramienta pequeña. Una IA piensa antes en el plan; la otra construye sobre él.</p>
+      <p class="usa">Usa: <b>planifica y construye</b></p></article>
+    <article class="pub"><img src="../assets/quem-operador.jpg" alt="Persona de noche frente a dos pantallas lado a lado, una ámbar y una azul" loading="lazy" width="760" height="506">
+      <h3>Publicas páginas</h3>
+      <p>Antes de publicar, quieres que alguien revise lo que no viste: texto que desaparece en el modo oscuro, un enlace roto, una contraseña a la vista.</p>
+      <p class="usa">Usa: <b>ciclo de arreglo</b> y <b>portero</b></p></article>
+  </div>
+</div></section>
+
+<!-- ========== COMO FUNCIONA ========== -->
+<section id="passos"><div class="wrap">
+  <figure class="largo topo-sec"><img src="../assets/banner-grade-es.jpg" alt="Claude y Gemini juntos: dos opiniones, planifica y construye, ciclo de arreglo, portero, 8 formas, con la suscripción" loading="lazy" width="1400" height="788"></figure>
+  <hr class="risco">
+  <p class="kicker">Cómo funciona</p>
+  <h2>Todas las formas siguen los mismos 4 pasos</h2>
+  <p class="sub">Cambia quién hace qué; la regla se mantiene: cada IA trabaja sola, y al final algo sin IA revisa.</p>
+  <div class="passos">
+    <article class="passo">
+      <header><span class="n">1</span><h3>Eliges la forma</h3></header>
+      <div class="quem"><span class="tag">Tú</span><p>Pegas el pedido. La IA mira tu proyecto y sugiere la forma.</p></div>
+      <p class="porque"><span>Por qué</span>Cada forma resuelve un problema: decidir, construir, arreglar, frenar.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">2</span><h3>Una IA hace su parte</h3></header>
+      <div class="quem"><span class="tag ia">Claude</span><p>Planifica, responde o revisa, en una conversación solo suya.</p></div>
+      <p class="porque"><span>Por qué</span>Separadas, una no copia a la otra.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">3</span><h3>La otra hace su parte</h3></header>
+      <div class="quem"><span class="tag ia">Gemini</span><p>Construye, responde o revisa, en Antigravity: el programa de Google donde trabaja Gemini, como Claude Code para Claude.</p></div>
+      <p class="porque"><span>Por qué</span>Los dos trabajan distinto; uno cubre el punto ciego del otro.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">4</span><h3>Una regla sin IA verifica</h3></header>
+      <div class="quem"><span class="tag vigia">El kit</span><p>Busca la cita en el original, prueba lo que se construyó, mide el contraste o compara con la lista de defectos.</p></div>
+      <div class="quem"><span class="tag">Tú</span><p>Lees el resultado con la prueba al lado y decides.</p></div>
+      <p class="porque"><span>Por qué</span>Que dos IA coincidan no prueba nada. La regla sí prueba.</p>
+    </article>
+  </div>
+</div></section>
+
+<!-- ========== OS 8 JEITOS ========== -->
+<section id="jeitos"><div class="wrap">
+  <p class="kicker">Las 8 formas</p>
+  <h2>Ocho formas de juntar los dos. Probamos cuatro.</h2>
+  <p class="sub">Las cuatro primeras se ejecutaron de verdad el 27/11/2026, verificadas por una regla sin IA. Las otras cuatro vienen al final, con el pedido listo.</p>
+  <div class="jeitos-l">
+
+    <article class="jeito-l">
+      <div class="jl-diag">
+<div class="diag" data-diag>
+<div class="ctl"><span data-rot>Opiniones independientes</span><button type="button" data-btn>Pausar</button></div>
+<svg viewBox="0 0 360 540" role="img" aria-label="Diagrama: la misma pregunta va a Claude y a Gemini en conversaciones separadas; las elecciones se comparan en los dos órdenes y la cita se busca palabra por palabra">
+<line class="lnk" x1="30" y1="76" x2="30" y2="440"/>
+<text class="lb" x="46" y="102">cada uno en una conversación aparte</text>
+<text class="lb" x="46" y="396">se invierte el orden de las opciones</text>
+<g class="nd" data-dwell="900" transform="translate(30,20)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">1 · La misma pregunta</text><text class="s" x="16" y="43">5 entrevistas, elegir A o B</text></g>
+<g class="nd wait" data-dwell="1800" data-checks="leyendo…|eligió CSV ✓" data-pref="Opus:" transform="translate(30,118)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">2 · Claude responde</text><text class="s" x="16" y="43">sin ver a Gemini</text></g>
+<g class="nd wait" data-dwell="1800" data-checks="leyendo…|eligió CSV ✓" data-pref="Neon:" transform="translate(30,216)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">3 · Gemini responde</text><text class="s" x="16" y="43">sin ver a Claude</text></g>
+<g class="nd wait" data-dwell="2000" data-checks="orden A, B: iguales|orden B, A: iguales ✓" data-pref="" transform="translate(30,314)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">4 · Compara las elecciones</text><text class="s" x="16" y="43">¿coincidieron o no?</text></g>
+<g class="nd wait" data-dwell="2000" data-checks="buscando la frase…|la frase existe ✓" data-pref="" transform="translate(30,412)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">5 · Verifica la cita</text><text class="s" x="16" y="43">palabra por palabra en el original</text></g>
+<text class="ping" x="180" y="522" text-anchor="middle" data-ping></text>
+<circle class="ring" r="20"/><circle class="tok" r="9"/>
+</svg>
+</div>
+      </div>
+      <div class="jl-txt">
+        <p class="num">Forma 1 · probada</p>
+        <h3>Opiniones independientes</h3>
+        <p class="bom">Para decidir entre dos opciones con una segunda opinión de verdad.</p>
+        <p>La misma pregunta va a Opus (otro modelo de Claude) y a Neon, cada uno en una conversación nueva. Cada uno elige y cita la frase exacta que fue decisiva. En la prueba: con 5 entrevistas a clientes, ¿hacer primero "exportar la lista" o "filtros guardados"? Dos ejercicios, cada uno con el orden de las opciones invertido.</p>
+        <p class="analogia"><b>Como en el día a día:</b> dos médicos que no hablan entre sí. Si los dos indican lo mismo y muestran en el examen dónde lo vieron, confías más.</p>
+        <p class="medido">8 de 8 respuestas coincidieron, y todas las citas existen palabra por palabra. Cada respuesta tardó de 13 a 21 segundos.</p>
+      </div>
+    </article>
+
+    <article class="jeito-l">
+      <div class="jl-diag">
+<div class="diag" data-diag>
+<div class="ctl"><span data-rot>Planifica y construye</span><button type="button" data-btn>Pausar</button></div>
+<svg viewBox="0 0 360 430" role="img" aria-label="Diagrama: Fable escribe el plan, Neon construye el tablero de tareas, el navegador lo prueba como una persona y el resultado pasa en el primer intento">
+<line class="lnk" x1="30" y1="76" x2="30" y2="342"/>
+<text class="lb" x="46" y="102">el plan pasa completo a Neon</text>
+<text class="lb" x="46" y="298">¿falló? vuelve a Neon con el error</text>
+<g class="nd wait" data-dwell="1800" data-checks="escribiendo el plan…|plan listo en 82 s ✓" data-pref="" transform="translate(30,20)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">1 · Fable planifica</text><text class="s" x="16" y="43">datos, etapas y casos difíciles</text></g>
+<g class="nd wait" data-dwell="1800" data-checks="construyendo…|listo en 110 s ✓" data-pref="" transform="translate(30,118)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">2 · Neon construye</text><text class="s" x="16" y="43">el tablero de tareas, según el plan</text></g>
+<g class="nd wait" data-dwell="3200" data-checks="tarjeta vacía: bloqueada|creó la tarjeta|la movió de columna|recargó: sigue ahí ✓" data-pref="prueba:" transform="translate(30,216)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">3 · El navegador prueba</text><text class="s" x="16" y="43">como lo usaría una persona</text></g>
+<g class="nd" data-dwell="1400" transform="translate(30,314)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">4 · Pasó a la primera</text><text class="s" x="16" y="43">sin ninguna vuelta</text></g>
+<text class="ping" x="180" y="414" text-anchor="middle" data-ping></text>
+<circle class="ring" r="20"/><circle class="tok" r="9"/>
+</svg>
+</div>
+      </div>
+      <div class="jl-txt">
+        <p class="num">Forma 2 · probada</p>
+        <h3>Planifica y construye</h3>
+        <p class="bom">Para construir algo sin que la IA se ponga a hacer antes de pensar.</p>
+        <p>Fable escribe el plan antes de cualquier línea: qué guardar, las etapas y los casos difíciles. Neon construye siguiéndolo. Después, un navegador prueba como una persona: intenta una tarjeta vacía, crea, mueve de columna y recarga la página.</p>
+        <p class="analogia"><b>Como en el día a día:</b> el arquitecto dibuja el plano, el jefe de obra construye según él, y la inspección abre cada puerta antes de entregar la llave.</p>
+        <p class="medido">Plan en 82 segundos, obra en 110. El tablero de tareas pasó la prueba en el 1.er intento.</p>
+        <figure class="print-um"><img src="../assets/quadro-neon.jpg" alt="El tablero de tareas que construyó Neon: columnas Por hacer, Haciendo y Hecho, con la tarjeta Grabar el video en Haciendo" loading="lazy" width="760" height="212"><figcaption>El tablero que construyó Neon, después de la prueba: la tarjeta siguió en "Haciendo".</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="jeito-l">
+      <div class="jl-diag">
+<div class="diag" data-diag>
+<div class="ctl"><span data-rot>Ciclo de arreglo</span><button type="button" data-btn>Pausar</button></div>
+<svg viewBox="0 0 360 540" role="img" aria-label="Diagrama: captura de la página en el celular, Neon encuentra 2 textos ilegibles, Opus corrige, Neon vuelve a mirar y una regla confirma que todo quedó legible">
+<line class="lnk" x1="30" y1="76" x2="30" y2="440"/>
+<text class="lb" x="46" y="298">máximo 3 vueltas</text>
+<g class="nd" data-dwell="900" transform="translate(30,20)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">1 · Captura en el celular</text><text class="s" x="16" y="43">la página, en claro y en oscuro</text></g>
+<g class="nd wait" data-dwell="1800" data-checks="mirando…|halló 2 ilegibles" data-pref="Neon:" transform="translate(30,118)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">2 · Neon mira</text><text class="s" x="16" y="43">busca texto que no se puede leer</text></g>
+<g class="nd wait" data-dwell="1700" data-checks="corrigiendo…|hecho en 48 s ✓" data-pref="Opus:" transform="translate(30,216)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">3 · Opus corrige</text><text class="s" x="16" y="43">solo los colores con problema</text></g>
+<g class="nd wait" data-dwell="1800" data-checks="mirando de nuevo…|0 ilegibles ✓" data-pref="Neon:" transform="translate(30,314)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">4 · Neon vuelve a mirar</text><text class="s" x="16" y="43">y una regla mide el contraste</text></g>
+<g class="nd" data-dwell="1400" transform="translate(30,412)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">5 · Todo legible</text><text class="s" x="16" y="43">Neon y la regla coinciden</text></g>
+<text class="ping" x="180" y="522" text-anchor="middle" data-ping></text>
+<circle class="ring" r="20"/><circle class="tok" r="9"/>
+</svg>
+</div>
+      </div>
+      <div class="jl-txt">
+        <p class="num">Forma 3 · probada</p>
+        <h3>Ciclo de arreglo</h3>
+        <p class="bom">Para encontrar y corregir lo que no viste, sin quedarte en idas y vueltas.</p>
+        <p>El kit hace una captura de una página de pedido en tamaño celular, en claro y en oscuro. Neon señala el texto que no se puede leer, Opus corrige, Neon vuelve a mirar, y una regla sin IA mide el contraste. Escondimos dos defectos: el cupón casi blanco sobre fondo blanco y el total casi negro sobre fondo oscuro.</p>
+        <p class="analogia"><b>Como en el día a día:</b> el revisor marca el error en rojo, quien escribió corrige, y el revisor lee otra vez.</p>
+        <p class="medido">En la 1.ª vuelta, Neon encontró los 2 defectos. Opus corrigió en 48 segundos. En la 2.ª vuelta: 0 ilegibles, y la regla coincidió.</p>
+        <div class="antdep">
+          <figure class="ruim"><img src="../assets/pedido-antes-light.jpg" alt="Antes, modo claro: el aviso del cupón casi invisible" loading="lazy" width="390" height="350"><figcaption><b>Antes</b> · claro: el cupón desaparece</figcaption></figure>
+          <figure class="ruim"><img src="../assets/pedido-antes-dark.jpg" alt="Antes, modo oscuro: el valor total casi invisible" loading="lazy" width="390" height="350"><figcaption><b>Antes</b> · oscuro: el total desaparece</figcaption></figure>
+          <figure><img src="../assets/pedido-depois-light.jpg" alt="Después, modo claro: el aviso del cupón legible" loading="lazy" width="390" height="350"><figcaption><b>Después</b> · claro</figcaption></figure>
+          <figure><img src="../assets/pedido-depois-dark.jpg" alt="Después, modo oscuro: el valor total legible" loading="lazy" width="390" height="350"><figcaption><b>Después</b> · oscuro</figcaption></figure>
+        </div>
+      </div>
+    </article>
+
+    <article class="jeito-l">
+      <div class="jl-diag">
+<div class="diag" data-diag>
+<div class="ctl"><span data-rot>Portero</span><button type="button" data-btn>Pausar</button></div>
+<svg viewBox="0 0 360 540" role="img" aria-label="Diagrama: un sitio con 5 defectos escondidos es revisado por Claude y por Gemini, cada uno por su cuenta; los dos encuentran 5 de 5 y la publicación queda bloqueada">
+<line class="lnk" x1="30" y1="76" x2="30" y2="440"/>
+<text class="lb" x="46" y="102">los dos revisan, cada uno por su cuenta</text>
+<text class="lb" x="46" y="396">basta con que uno rechace</text>
+<g class="nd" data-dwell="900" transform="translate(30,20)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">1 · El sitio, antes de publicar</text><text class="s" x="16" y="43">con 5 defectos escondidos</text></g>
+<g class="nd wait" data-dwell="2200" data-checks="1 de 5|3 de 5|5 de 5 ✓" data-pref="Opus halló:" transform="translate(30,118)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">2 · Claude revisa</text><text class="s" x="16" y="43">leyendo el código, en 40 s</text></g>
+<g class="nd wait" data-dwell="2200" data-checks="1 de 5|3 de 5|5 de 5 ✓" data-pref="Neon halló:" transform="translate(30,216)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">3 · Gemini revisa</text><text class="s" x="16" y="43">abriendo y usando el sitio, en 97 s</text></g>
+<g class="nd wait" data-dwell="1800" data-checks="Opus: no se publica|Neon: no se publica" data-pref="" transform="translate(30,314)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">4 · ¿Alguno rechazó?</text><text class="s" x="16" y="43">cada uno da su voto</text></g>
+<g class="nd" data-dwell="1400" transform="translate(30,412)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">5 · Publicación bloqueada</text><text class="s" x="16" y="43">hasta arreglar y volver a pasar</text></g>
+<text class="ping" x="180" y="522" text-anchor="middle" data-ping></text>
+<circle class="ring" r="20"/><circle class="tok" r="9"/>
+</svg>
+</div>
+      </div>
+      <div class="jl-txt">
+        <p class="num">Forma 4 · probada</p>
+        <h3>Portero</h3>
+        <p class="bom">Para que no se publique nada con un defecto que uno de los dos habría visto.</p>
+        <p>Los dos revisan el mismo sitio, cada uno por su cuenta, sin cambiar nada. Si cualquiera rechaza, nada se publica. En la prueba, escondimos 5 defectos: un enlace roto, una imagen que no existe, una contraseña a la vista, un formulario que envía los datos sin protección y un botón que no hace nada.</p>
+        <p class="analogia"><b>Como en el día a día:</b> la caja fuerte que solo se abre con dos llaves. Si uno no gira la suya, la caja no se abre.</p>
+        <p class="medido">Los dos encontraron 5 de 5 y frenaron la publicación. En esta prueba, Claude hizo 12 observaciones en 40 segundos leyendo el código; Neon, 8 en 97 segundos, haciendo el registro como usuario.</p>
+      </div>
+    </article>
+  </div>
+
+  <div class="nt-tit"><h3>Las otras 4 formas</h3><span class="selo-nt">no probadas por nosotros</span></div>
+  <p class="sub">Están en el kit con el pedido traducido. Léelas como ideas, no como resultados.</p>
+  <div class="jeitos-nt">
+    <article class="jnt">
+      <p class="num">Forma 5</p><h4>Comité de personas</h4>
+      <p>Clientes imaginarios visitan tu sitio y dicen qué les pareció. MiroFish es un programa abierto que simula multitudes.</p>
+      <blockquote><b>El pedido</b>"Usa MiroFish para simular cientos de personas que podrían visitar nuestro sitio. Escribe las frases exactas de cada una y, cuando terminen todas las simulaciones, junta y organiza esas frases."</blockquote>
+    </article>
+    <article class="jnt">
+      <p class="num">Forma 6</p><h4>Dos partes al mismo tiempo</h4>
+      <p>Cada IA construye una parte, con un formato acordado. Sonnet es otro modelo de Claude.</p>
+      <blockquote><b>El pedido</b>"Construye la pantalla de nuestra herramienta para cortar video usando este formato acordado para el inicio y el final de cada corte. Toca solo la carpeta de la pantalla, porque Sonnet está construyendo el exportador de cortes al mismo tiempo."</blockquote>
+    </article>
+    <article class="jnt">
+      <p class="num">Forma 7</p><h4>Elegir el modelo según la entrada</h4>
+      <p>Según el autor de la idea, el video va a Neon y el texto va a Claude.</p>
+      <blockquote><b>El pedido</b>"Mira este video y anota cada cambio visual, cada corte y cada cambio de ritmo del primer minuto. Después envía esas notas a Opus para que las una con la transcripción."</blockquote>
+    </article>
+    <article class="jnt">
+      <p class="num">Forma 8</p><h4>Líder que delega</h4>
+      <p>Una IA dirige y reparte las partes a las otras. Firecrawl es un programa que lee sitios para la IA.</p>
+      <blockquote><b>El pedido</b>"Diseña una maqueta 3D de mi nuevo estudio a partir de estas fotos de la sala. Pásale a Sonnet el tamaño de los muebles y el presupuesto. Pídele a Opus toda la investigación, con algo como Firecrawl, y ajusta el plano a lo que encuentre."</blockquote>
+    </article>
+  </div>
+
+  <div class="tabela-wrap">
+  <table class="tabela">
+    <thead><tr><th>Forma</th><th>Para qué</th><th>Lo que medimos</th></tr></thead>
+    <tbody>
+      <tr><th>1 · Opiniones independientes</th><td>decidir entre dos opciones</td><td>8 de 8 iguales, citas correctas</td></tr>
+      <tr><th>2 · Planifica y construye</th><td>construir sin improvisar</td><td>pasó en el 1.er intento</td></tr>
+      <tr><th>3 · Ciclo de arreglo</th><td>encontrar y corregir lo que no se ve</td><td>2 ilegibles → 0</td></tr>
+      <tr><th>4 · Portero</th><td>frenar defectos antes de publicar</td><td>5/5 y 5/5</td></tr>
+      <tr><th>5 · Comité de personas</th><td>escuchar clientes imaginarios</td><td class="nt">no probada</td></tr>
+      <tr><th>6 · Dos partes al mismo tiempo</th><td>ganar tiempo</td><td class="nt">no probada</td></tr>
+      <tr><th>7 · Elegir según la entrada</th><td>usar a quien lee mejor el material</td><td class="nt">no probada</td></tr>
+      <tr><th>8 · Líder que delega</th><td>tarea grande con partes</td><td class="nt">no probada</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p class="de-onde"><b>De dónde viene</b>La idea de las 8 formas viene del video de Mark Kashef, <a href="https://www.youtube.com/watch?v=3tBcdC3UmSo" target="_blank" rel="noopener">"8 Ways to Use Claude and Gemini 4 Neon Together"</a>. Las pruebas, los números y el kit son nuestros.</p>
+</div></section>
+
+<!-- ========== QUESTÕES IMPORTANTES ========== -->
+<section id="importantes"><div class="wrap">
+  <p class="kicker">Cuestiones importantes</p>
+  <h2>Cuatro dudas antes de juntar los dos</h2>
+
+  <div class="questao">
+  <h3 class="q-tit"><span>1</span>Si los dos coinciden, ¿está bien?</h3>
+  <p class="sub">No necesariamente. Los dos coincidieron 8 veces de 8, pero leyeron las mismas 5 entrevistas: si la entrevista está mal, los dos se equivocan juntos. Lo que pesa es la cita: el kit busca la frase citada, palabra por palabra, en el texto original, y una frase inventada no pasa. Coincidir es seguridad extra; discrepar es señal de que hay que mirar mejor.</p>
+  <p class="analogia"><b>Como en el día a día:</b> dos personas que leyeron el mismo periódico cuentan la misma noticia. Eso no prueba que la noticia sea verdadera; prueba que el periódico dijo eso.</p>
+  </div>
+
+  <div class="questao">
+  <h3 class="q-tit"><span>2</span>¿Necesito pagar API?</h3>
+  <p class="sub">No. El kit usa Claude Code, con la suscripción de Claude, y Antigravity, con tu cuenta de Google. Ninguna clave de API. Cada paso consume de la suscripción, como una conversación común; la regla que verifica es un programa común, sin IA.</p>
+  <p class="analogia"><b>Como en el día a día:</b> es usar el gimnasio que ya pagas, en vez de contratar un entrenador personal por hora.</p>
+  </div>
+
+  <div class="questao">
+  <h3 class="q-tit"><span>3</span>¿Por qué actúan distinto?</h3>
+  <p class="sub">Según Mark Kashef, que comparó las instrucciones que cada empresa le da a su propio modelo, a Neon se le indica preguntar antes de suponer; a Claude, actuar cuando ya tiene suficiente información y recomendar; y a Fable, seguir adelante ante errores comunes, sin detenerse a preguntar. Su resumen: "Neon fue hecho para cuestionar y construir en equipo; Claude, para decidir y terminar el trabajo". Es su opinión: no la verificamos.</p>
+  <div class="duas">
+    <div class="bloco"><h3>Lo que vimos nosotros</h3><p>En el portero, Claude leyó el código y señaló más cosas; Neon abrió el sitio e hizo el registro como usuario. Juntos, cubrieron los dos lados.</p></div>
+    <div class="bloco"><h3>Lo que esto no quiere decir</h3><p>Que uno sea mejor. Fue una prueba pequeña, de un día.</p></div>
+  </div>
+  <p class="analogia"><b>Como en el día a día:</b> uno lee el contrato entero; el otro va al inmueble y prueba los grifos. Los dos encuentran problemas, pero no los mismos.</p>
+  </div>
+
+  <div class="questao">
+  <h3 class="q-tit"><span>4</span>¿Y T3 Code y Orca?</h3>
+  <p class="sub">Son programas gratuitos que ponen a Claude y a Gemini lado a lado en la misma pantalla, usando las suscripciones que ya tienes: <a href="https://t3.codes/" target="_blank" rel="noopener">T3 Code</a>, de código abierto, y <a href="https://orca.dev/" target="_blank" rel="noopener">Orca</a>. Se mencionan en el video original. No probamos ninguno de los dos.</p>
+  </div>
+</div></section>
+
+<!-- ========== ANTES DE INSTALAR ========== -->
+<section id="precisa"><div class="wrap">
+  <p class="kicker">Antes de instalar</p>
+  <h2>Lo que necesitas tener, y lo que el kit no promete</h2>
+  <div class="duas">
+    <div class="bloco">
+      <h3>Necesitas</h3>
+      <ul class="lista sim">
+        <li><div><strong>La suscripción de Claude, con Claude Code.</strong><span>Claude Code es el programa de Claude que trabaja en tu computadora, siempre pidiendo permiso.</span></div></li>
+        <li><div><strong>Una cuenta de Google con Gemini 4 Neon en Antigravity.</strong><span>En las pruebas, con el plan de pago de IA de Google.</span></div></li>
+        <li><div><strong>Una tarea real para empezar.</strong><span>Una decisión, una página, algo pequeño. Una forma a la vez.</span></div></li>
+      </ul>
+    </div>
+    <div class="bloco">
+      <h3>El kit no promete</h3>
+      <ul class="lista">
+        <li><div><strong>Decir qué modelo es mejor.</strong><span>Muestra cómo juntar los dos y lo que vimos en las pruebas.</span></div></li>
+        <li><div><strong>El mismo resultado en tareas grandes.</strong><span>Las pruebas son pequeñas: un ejercicio por forma.</span></div></li>
+        <li><div><strong>Que la coincidencia sea una prueba.</strong><span>La prueba es la cita verificada, el test que pasó, la regla que midió.</span></div></li>
+        <li><div><strong>Que las formas 5 a 8 funcionen.</strong><span>Están en el kit como ideas, sin prueba nuestra.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- ========== NA PRÁTICA ========== -->
+<section id="comecar"><div class="wrap"><div class="col">
+  <p class="kicker">En la práctica</p>
+  <h2>Para empezar, pega este pedido en tu IA</h2>
+  <ol class="tres">
+    <li><p>Abre <a href="https://claude.com/product/claude-code" target="_blank" rel="noopener">Claude Code</a> en la carpeta de tu proyecto.</p></li>
+    <li><p>Pega el pedido. La IA lee el kit, comprueba si tienes las dos suscripciones y explica cuál de las 8 formas te sirve.</p></li>
+    <li><p>Di que sí solo a lo que tenga sentido. Empieza con una sola forma y mira la prueba de cada paso.</p></li>
+  </ol>
+  <div class="pedido">
+    <div class="pedido-barra">
+      <p>El texto es para la IA. No necesitas entenderlo, solo copiarlo.</p>
+      <button class="btn" id="copiar" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="copiarTxt">Copiar el pedido</span></button>
+    </div>
+<pre id="pedidoTxt">Lee el repositorio https://github.com/inematds/claude-gemini (el README y los resultados de las pruebas). Después comprueba si tengo las dos suscripciones: Claude con Claude Code y una cuenta de Google con Gemini 4 Neon en Antigravity. Si falta alguna, dime qué falta, sin instalar nada. Mira mi proyecto y explícame, en lenguaje sencillo, cuál de las 8 formas de usar Claude y Gemini juntos le sirve, con un ejemplo de una tarea mía y lo que haría cada modelo. No cambies, instales ni ejecutes nada antes de que yo diga que sí. Con mi sí, empieza con una sola forma, en una copia, y muéstrame la prueba de cada paso.</pre>
+  </div>
+  <span class="vh" id="aviso" role="status" aria-live="polite"></span>
+  <div class="cartoes3">
+    <div class="bloco"><h3>¿Solo quieres entender, sin instalar?</h3><p class="mut">Mira los <a href="https://github.com/inematds/claude-gemini/tree/main/resultados" target="_blank" rel="noopener">resultados de las 4 pruebas en GitHub</a>, con las respuestas de cada modelo.</p></div>
+    <div class="bloco"><h3>¿Dónde se descarga?</h3><p class="mut">No hay instalador: es una carpeta que tu IA lee y ejecuta. <a href="https://github.com/inematds/claude-gemini/archive/refs/heads/main.zip">Descarga el ZIP del kit</a> o mira el <a href="https://github.com/inematds/claude-gemini" target="_blank" rel="noopener">repositorio</a>.</p></div>
+    <div class="bloco"><h3>¿Eres técnico?</h3><p class="mut">Cómo ejecutar cada prueba, cambiar los modelos y dónde queda cada resultado está en el <a href="https://github.com/inematds/claude-gemini/blob/main/README.es.md#instalación-técnica" target="_blank" rel="noopener">README</a>.</p></div>
+  </div>
+</div></div></section>
+
+<!-- ========== VÍDEOS ========== -->
+<section id="video"><div class="wrap">
+  <p class="kicker">Videos</p>
+  <h2>Entiéndelo en 5 minutos</h2>
+  <!-- VIDEO: entra o explicavideo do projeto quando publicado -->
+  <div class="ph video-ph">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+    <b>Video en producción</b>
+    <span>El video sale pronto en el canal.</span>
+  </div>
+</div></section>
+
+<!-- ========== MEDIDO ========== -->
+<section id="prova"><div class="wrap">
+  <p class="kicker">Medido</p>
+  <h2>Las 4 pruebas, con los números reales</h2>
+  <div class="numeros">
+    <div class="numero"><b>8 de 8</b><span>respuestas iguales en las opiniones independientes (2 ejercicios, 2 órdenes, 2 modelos), todas con la cita existente palabra por palabra.</span></div>
+    <div class="numero"><b>1.er</b><span>intento: el tablero que Neon construyó según el plan de Fable pasó la prueba del navegador.</span></div>
+    <div class="numero"><b>2 → 0</b><span>textos ilegibles: 2 hallados en la 1.ª vuelta, 0 en la 2.ª, tras el arreglo de Opus; la regla de contraste coincidió.</span></div>
+    <div class="numero"><b>5/5 y 5/5</b><span>defectos encontrados en el portero: Claude con 12 observaciones en 40 s; Neon con 8 en 97 s.</span></div>
+  </div>
+  <p class="sub">Medido el 27/11/2026, en una computadora de INEMA, con las suscripciones (Claude Code con Fable y Opus; Antigravity con Gemini 4 Neon), sin clave de API. En una primera ronda, Neon volvió sin respuesta al construir: sin nadie frente a la pantalla, su programa denegaba un paso sin avisar. Corregido ese permiso, la ronda registrada pasó a la primera. Fuente: los <a href="https://github.com/inematds/claude-gemini/tree/main/resultados" target="_blank" rel="noopener">resultados en GitHub</a>.</p>
+</div></section>
+
+<!-- ========== PERGUNTAS ========== -->
+<section id="perguntas"><div class="wrap"><div class="col">
+  <p class="kicker">Preguntas</p>
+  <h2>Preguntas antes de empezar</h2>
+  <div class="faq">
+    <details><summary>¿Necesito programar?</summary><p>No. Pegas el pedido y tu IA lee el kit, explica las formas y ejecuta lo que apruebes.</p></details>
+    <details><summary>¿Cuál de los dos es mejor?</summary><p>El kit no responde eso. Muestra cómo los dos juntos cubren más que cada uno por separado.</p></details>
+    <details><summary>¿Puedo cambiar los modelos?</summary><p>Sí. Fable, Opus y Neon son los predeterminados de las pruebas; tu IA puede cambiarlos por otros modelos que tenga tu suscripción.</p></details>
+    <details><summary>¿Se puede probar sin instalar nada?</summary><p>Sí. Abre una conversación en Claude y otra en Gemini, dales a las dos la misma pregunta con el mismo material y pide la frase exacta que fue decisiva. Después busca esa frase en el texto.</p></details>
+    <details><summary>¿Cuánto tiempo lleva?</summary><p>En nuestras pruebas, las 4 formas se ejecutaron en unos 12 minutos en total.</p></details>
+  </div>
+</div></div></section>
+
+<!-- ========== FECHO ========== -->
+<section class="fecho"><div class="wrap">
+  <h2>Y tú: ¿qué tarea tuya saldría mejor con una segunda IA revisando?</h2>
+  <p>Ven a contarlo y a ver otros kits gratis en <a href="https://inema.club" target="_blank" rel="noopener">inema.club</a>, directo en internet.</p>
+  <div class="cta"><a class="btn" href="#comecar">Ir al pedido</a></div>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Pie de página">
+    <span>Claude + Gemini — Claude y Gemini juntos · kit de INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/claude-gemini" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+
+<script>
+(function(){
+  /* tema: sai do topo e vai para o rodapé */
+  var K='claude-gemini-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? 'Tema oscuro' : 'Tema claro'; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  /* copiar o pedido: cópia direta primeiro (funciona com a página aberta como arquivo), depois a área de transferência */
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent='Copiado'; av.textContent='Pedido copiado.'; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent='Selecciona el texto y cópialo'; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);   /* se o navegador não responder, deixa o texto selecionado */
+    }else{ falhou(); }
+  });
+})();
+</script>
+<script>
+/* Diagramas: um único loop rAF, pausado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var MOVE=650, PAUSA_FIM=1600;
+  var LBL={pausar:'Pausar',repetir:'Repetir'};
+  var diags=[].slice.call(document.querySelectorAll('[data-diag]')).map(function(el){
+    var svg=el.querySelector('svg'),nds=[].slice.call(svg.querySelectorAll('.nd')),tok=svg.querySelector('.tok'),ring=svg.querySelector('.ring'),ping=svg.querySelector('[data-ping]'),btn=el.querySelector('[data-btn]');
+    var pts=nds.map(function(n){var m=/translate\(([\d.]+),([\d.]+)\)/.exec(n.getAttribute('transform'));return{x:+m[1],y:+m[2]+28,dw:+(n.getAttribute('data-dwell')||900),ck:(n.getAttribute('data-checks')||'').split('|').filter(Boolean),pref:n.getAttribute('data-pref')||''}});
+    var tl=[],acc=0;pts.forEach(function(p,i){if(i>0){tl.push({k:'m',a:i-1,b:i,t0:acc,t1:acc+MOVE});acc+=MOVE}tl.push({k:'d',i:i,t0:acc,t1:acc+p.dw});acc+=p.dw});
+    var d={el:el,nds:nds,tok:tok,ring:ring,ping:ping,btn:btn,pts:pts,tl:tl,total:acc+PAUSA_FIM,t:0,vis:false,play:!reduz,fim:false};
+    btn.onclick=function(){if(d.fim||reduz){d.t=0;d.fim=false;d.play=true}else d.play=!d.play;btn.textContent=d.play?LBL.pausar:LBL.repetir;if(reduz&&d.play)reduzFinal(d,true);kick()};
+    if(reduz){btn.textContent=LBL.repetir;reduzFinal(d)}else desenha(d,0);
+    return d});
+  function reduzFinal(d,toca){if(toca){d.play=true;return}var p=d.pts[d.pts.length-1];d.nds.forEach(function(n){n.classList.add('on')});d.tok.setAttribute('cx',p.x);d.tok.setAttribute('cy',p.y);d.ping.textContent='';d.play=false}
+  function ease(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
+  function desenha(d,t){
+    var seg=null;for(var i=0;i<d.tl.length;i++){if(t>=d.tl[i].t0&&t<d.tl[i].t1){seg=d.tl[i];break}}
+    var x,y,ativo,txt='',anel=0;
+    if(!seg){var p=d.pts[d.pts.length-1];x=p.x;y=p.y;ativo=d.pts.length-1}
+    else if(seg.k==='m'){var a=d.pts[seg.a],b=d.pts[seg.b],f=ease((t-seg.t0)/(seg.t1-seg.t0));x=a.x;y=a.y+(b.y-a.y)*f;ativo=seg.a}
+    else{var q=d.pts[seg.i];x=q.x;y=q.y;ativo=seg.i;if(q.ck.length){var fr=(t-seg.t0)/(seg.t1-seg.t0),k=Math.min(q.ck.length-1,Math.floor(fr*q.ck.length));txt=q.pref+' '+q.ck[k];anel=(fr*q.ck.length)%1}}
+    d.nds.forEach(function(n,j){n.classList.toggle('on',j<=ativo)});
+    d.tok.setAttribute('cx',x);d.tok.setAttribute('cy',y);
+    d.ring.setAttribute('cx',x);d.ring.setAttribute('cy',y);d.ring.setAttribute('r',10+anel*22);d.ring.style.opacity=anel?(1-anel)*.8:0;
+    d.ping.textContent=txt;
+  }
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){diags.forEach(function(d){if(d.el===e.target)d.vis=e.isIntersecting})});kick()},{threshold:.15}):null;
+  diags.forEach(function(d){if(io)io.observe(d.el);else d.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&diags.some(function(d){return d.vis&&d.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult);ult=now;var algum=false;
+    diags.forEach(function(d){if(!d.vis||!d.play)return;algum=true;d.t+=dt;if(d.t>=d.total){d.t=0}desenha(d,d.t)});
+    if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>
