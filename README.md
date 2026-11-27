@@ -12,6 +12,8 @@ Você quer o melhor de cada IA sem ter de escolher uma só. Este kit gratuito mo
 
 Guia completo (landing + passo a passo): **https://inematds.github.io/claude-gemini/guia/**
 
+🎬 Vídeo: https://www.youtube.com/watch?v=1HZvfbbuSEg
+
 ## Comece pelo pedido
 
 Abra o Claude Code (ou o Antigravity) no seu projeto e cole:

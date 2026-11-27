@@ -12,6 +12,8 @@ You want the best of each AI without having to pick just one. This free kit show
 
 Full guide (landing page + step by step): **https://inematds.github.io/claude-gemini/guia/en/**
 
+🎬 Vídeo: https://www.youtube.com/watch?v=1HZvfbbuSEg
+
 ## Start with the prompt
 
 Open Claude Code (or Antigravity) in your project and paste:

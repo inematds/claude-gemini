@@ -378,7 +378,7 @@
   .de-onde{margin-top:40px;max-width:760px;border:1px solid var(--line);border-radius:12px;padding:14px 18px;color:var(--mut);font-size:.93rem}
   .de-onde b{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
   .questao .duas{margin-top:20px}
-  .video-ph{aspect-ratio:16/9;max-width:760px;margin-top:26px}
+  .video-player{display:block;width:100%;height:auto;aspect-ratio:16/9;max-width:760px;margin-top:26px;border:0;border-radius:16px}
   .tabela td.nt{color:var(--mut)}
   @media (max-width:1180px) and (min-width:901px){ .menu{display:none} }
   @media (max-width:900px){ .jeitos-nt{grid-template-columns:1fr} .antdep{grid-template-columns:repeat(2,minmax(0,1fr))} }
@@ -750,12 +750,9 @@
 <section id="video"><div class="wrap">
   <p class="kicker">Videos</p>
   <h2>Get it in 5 minutes</h2>
-  <!-- VIDEO: entra o explicavideo do projeto quando publicado -->
-  <div class="ph video-ph">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
-    <b>Video in production</b>
-    <span>The video is coming soon to the channel.</span>
-  </div>
+  <iframe class="video-player" src="https://www.youtube.com/embed/1HZvfbbuSEg"
+    title="Claude and Gemini together: step by step (video in Portuguese)" loading="lazy"
+    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div></section>
 
 <!-- ========== MEDIDO ========== -->
